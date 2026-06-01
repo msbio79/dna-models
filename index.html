@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="고등학교 과학 수업을 위한 DNA 복제 모델(보존적, 반보존적, 분산적) 인터랙티브 시뮬레이션 프로그램입니다. 메셀손과 스타할의 실험을 직접 관찰해보세요.">
+  <title>DNA 복제 모델 시뮬레이션 (DNA Replication Simulation)</title>
+  
+  <!-- Google Fonts - Outfit & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+  
+  <div class="app-container">
+    
+    <!-- 1. 왼쪽 사이드바 (컨트롤러 & 정보) -->
+    <aside class="sidebar" id="sidebar">
+      
+      <!-- 사이드바 상단 헤더 -->
+      <div class="sidebar-header">
+        <button id="theme-toggle-btn" class="icon-btn" aria-label="테마 전환" title="다크/라이트 모드 전환">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="sidebar-toggle-btn" class="icon-btn" aria-label="메뉴 접기" title="메뉴 접기/열기">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      </div>
+      
+      <!-- 사이드바 콘텐츠 (스크롤 가능) -->
+      <div class="sidebar-content">
+        
+        <!-- 타이틀/로고 영역 -->
+        <div class="brand-area">
+          <div class="dna-logo-animation">
+            <i class="fa-solid fa-dna animated-dna"></i>
+          </div>
+          <h1>DNA 복제 모델 시뮬레이션</h1>
+          <p class="subtitle">보존적 · 반보존적 · 분산적 복제</p>
+        </div>
+        
+        <hr class="divider">
+        
+        <!-- 섹션 1: 복제 모델 선택 -->
+        <section class="menu-section">
+          <h2 class="section-title"><span class="step-num">1</span>복제 방식 선택</h2>
+          <div class="radio-card-group">
+            
+            <label class="radio-card" for="model-conservative">
+              <input type="radio" name="replication-model" id="model-conservative" value="conservative">
+              <div class="card-content">
+                <span class="card-title">보존적 복제</span>
+                <span class="card-desc">기존 DNA 이중 나선은 그대로 보존되고, 완전히 새로운 DNA 이중 나선이 합성</span>
+              </div>
+            </label>
+            
+            <label class="radio-card active" for="model-semiconservative">
+              <input type="radio" name="replication-model" id="model-semiconservative" value="semiconservative" checked>
+              <div class="card-content">
+                <span class="card-title">반보존적 복제</span>
+                <span class="card-desc">기존 DNA 가닥이 풀려 각각 주형이 되어 새로운 가닥을 합성 (실제 생명체의 복제 방식)</span>
+              </div>
+            </label>
+            
+            <label class="radio-card" for="model-dispersive">
+              <input type="radio" name="replication-model" id="model-dispersive" value="dispersive">
+              <div class="card-content">
+                <span class="card-title">분산적 복제</span>
+                <span class="card-desc">기존 DNA 가닥이 조각나고, 새로운 조각들과 무작위로 혼합되어 복제</span>
+              </div>
+            </label>
+            
+          </div>
+        </section>
+        
+        <hr class="divider">
+        
+        <!-- 섹션 2: 시뮬레이션 제어 -->
+        <section class="menu-section">
+          <h2 class="section-title"><span class="step-num">2</span>시뮬레이션 제어</h2>
+          
+          <div class="control-box">
+            <!-- 애니메이션 플레이어 -->
+            <div class="player-controls">
+              <button id="prev-btn" class="player-btn" title="이전 세대"><i class="fa-solid fa-backward-step"></i></button>
+              <button id="play-btn" class="player-btn primary" title="재생"><i class="fa-solid fa-play"></i></button>
+              <button id="next-btn" class="player-btn" title="다음 세대"><i class="fa-solid fa-forward-step"></i></button>
+              <button id="reset-btn" class="player-btn danger" title="초기화"><i class="fa-solid fa-rotate-right"></i></button>
+            </div>
+            
+            <!-- 애니메이션 속도 제어 -->
+            <div class="speed-control">
+              <label for="speed-slider"><i class="fa-solid fa-gauge-high"></i> 재생 속도</label>
+              <div class="slider-wrapper">
+                <input type="range" id="speed-slider" min="0.1" max="2.0" step="0.1" value="1.0">
+                <span id="speed-val">1.0x</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <hr class="divider">
+        
+        <!-- 섹션 3: 과학적 정보 및 설명 -->
+        <section class="menu-section">
+          <h2 class="section-title"><span class="step-num">3</span>실험 가이드</h2>
+          
+          <!-- 과학적 설명 패널 -->
+          <div class="explanation-panel">
+            <h3 id="exp-title">반보존적 복제 모델의 설명</h3>
+            <p id="exp-content">
+              대장균을 <sup>15</sup>N(무거운 질소) 배지에서 여러 세대 동안 배양하여 DNA를 모두 무겁게 만든 후, <sup>14</sup>N(가벼운 질소) 배지로 옮겨 분열시킵니다. 
+              <strong>반보존적 복제</strong>에서는 1세대(G₁) 분열 시 어버이의 무거운 가닥(<sup>15</sup>N)이 각각 분리되어 주형이 되고, 가벼운 가닥(<sup>14</sup>N)이 새로 합성되므로 <strong>모두 중간 무게의 DNA (<sup>14</sup>N-<sup>15</sup>N)</strong>만 나타납니다.
+            </p>
+          </div>
+        </section>
+        
+      </div>
+      
+      <!-- 사이드바 하단 정보 -->
+      <div class="sidebar-footer">
+        <span>Made by 충국쌤</span>
+      </div>
+    </aside>
+    
+    <!-- 사이드바가 닫혔을 때 다시 열 수 있는 플로팅 버튼 -->
+    <button id="sidebar-open-btn" class="floating-toggle-btn" aria-label="메뉴 열기" title="메뉴 열기">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    
+    <!-- 2. 오른쪽 메인 콘텐츠 영역 (캔버스 & 시험관) -->
+    <main class="main-content">
+      
+      <!-- 캔버스 위에 뜨는 상태 표시 헤더 -->
+      <header class="canvas-header-overlay">
+        <div class="status-indicator">
+          <span class="status-badge" id="current-model-badge">반보존적 복제</span>
+          <span class="status-badge accent" id="current-gen-badge">어버이 세대 (P)</span>
+        </div>
+      </header>
+      
+      <!-- 캔버스 컨테이너 -->
+      <div class="canvas-container" id="canvas-container">
+        <canvas id="sim-canvas"></canvas>
+        
+        <!-- 캔버스 상단 동적 세대 선택 플로팅 버튼군 -->
+        <div class="canvas-gen-buttons-container" id="canvas-gen-buttons-container">
+          <button class="canvas-gen-btn active" data-gen="0">
+            <span class="gen-title">어버이 세대 (P)</span>
+            <span class="gen-desc"><sup>15</sup>N 배지 배양</span>
+          </button>
+          <button class="canvas-gen-btn" data-gen="1">
+            <span class="gen-title">1세대 (G<sub>1</sub>)</span>
+            <span class="gen-desc"><sup>14</sup>N 배지 1회 분열</span>
+          </button>
+          <button class="canvas-gen-btn" data-gen="2">
+            <span class="gen-title">2세대 (G<sub>2</sub>)</span>
+            <span class="gen-desc"><sup>14</sup>N 배지 2회 분열</span>
+          </button>
+          <button class="canvas-gen-btn" data-gen="3">
+            <span class="gen-title">3세대 (G<sub>3</sub>)</span>
+            <span class="gen-desc"><sup>14</sup>N 배지 3회 분열</span>
+          </button>
+        </div>
+        
+        <!-- 캔버스 우측 상단 플로팅 범례 (추가 완료) -->
+        <div class="canvas-legend" id="canvas-legend">
+          <div class="legend-item">
+            <span class="color-badge heavy-dna"></span>
+            <span class="legend-text"><sup>15</sup>N 무거운 가닥</span>
+          </div>
+          <div class="legend-item">
+            <span class="color-badge light-dna"></span>
+            <span class="legend-text"><sup>14</sup>N 가벼운 가닥</span>
+          </div>
+          <div class="legend-item">
+            <span class="color-badge hybrid-dna-legend"></span>
+            <span class="legend-text"><sup>14</sup>N-<sup>15</sup>N 혼합형</span>
+          </div>
+        </div>
+        
+        <!-- 플로팅 화면 조작 버튼군 (캔버스 좌측 하단 배치) -->
+        <div class="canvas-floating-controls">
+          <button id="zoom-in-btn" class="floating-control-btn" title="화면 확대"><i class="fa-solid fa-plus"></i></button>
+          <button id="zoom-out-btn" class="floating-control-btn" title="화면 축소"><i class="fa-solid fa-minus"></i></button>
+          <button id="zoom-reset-btn" class="floating-control-btn" title="뷰 초기화"><i class="fa-solid fa-compress"></i></button>
+        </div>
+      </div>
+      
+      <!-- 메셀손-스타할 시험관(원심분리) 결과 플로팅 패널 -->
+      <div class="floating-tubes-panel" id="tubes-panel">
+        <div class="panel-header">
+          <h3><i class="fa-solid fa-flask-vial"></i> 원심분리 실험 결과</h3>
+          
+          <!-- 시험관 크기 조절 제어 버튼군 (변경 완료) -->
+          <div class="tubes-size-control" style="pointer-events: auto; display: flex; align-items: center; gap: 8px; margin-left: auto; margin-right: 12px;">
+            <i class="fa-solid fa-up-right-and-down-left-from-center" style="font-size: 13px; color: var(--text-secondary);" title="시험관 크기 조절"></i>
+            <div class="tubes-size-buttons">
+              <button type="button" class="size-btn active" data-size="100">100%</button>
+              <button type="button" class="size-btn" data-size="160">160%</button>
+              <button type="button" class="size-btn" data-size="full">전체 크기</button>
+            </div>
+          </div>
+          
+          <button id="tubes-minimize-btn" class="minimize-btn" title="최소화/최대화"><i class="fa-solid fa-chevron-down"></i></button>
+        </div>
+        
+        <div class="panel-body" id="tubes-panel-body">
+          <div class="tubes-flex-container">
+            
+            <!-- P세대 튜브 -->
+            <div class="tube-wrapper" id="tube-P">
+              <div class="tube-label">P 세대</div>
+              <div class="test-tube">
+                <div class="tube-fluid"></div>
+                <div class="dna-band band-heavy" data-val="100"></div>
+                <div class="dna-band band-intermediate" data-val="0"></div>
+                <div class="dna-band band-light" data-val="0"></div>
+              </div>
+              <div class="tube-ratio">
+                <div class="ratio-item l-ratio">¹⁴N 가닥: 0%</div>
+                <div class="ratio-item m-ratio" style="display:none;">중간: 0%</div>
+                <div class="ratio-item h-ratio">¹⁵N 가닥: 100%</div>
+              </div>
+            </div>
+            
+            <!-- G1세대 튜브 -->
+            <div class="tube-wrapper" id="tube-G1">
+              <div class="tube-label">G₁ 세대</div>
+              <div class="test-tube">
+                <div class="tube-fluid"></div>
+                <div class="dna-band band-heavy" data-val="0"></div>
+                <div class="dna-band band-intermediate" data-val="100"></div>
+                <div class="dna-band band-light" data-val="0"></div>
+              </div>
+              <div class="tube-ratio">
+                <div class="ratio-item l-ratio">¹⁴N 가닥: 50%</div>
+                <div class="ratio-item m-ratio" style="display:none;">중간: 100%</div>
+                <div class="ratio-item h-ratio">¹⁵N 가닥: 50%</div>
+              </div>
+            </div>
+            
+            <!-- G2세대 튜브 -->
+            <div class="tube-wrapper" id="tube-G2">
+              <div class="tube-label">G₂ 세대</div>
+              <div class="test-tube">
+                <div class="tube-fluid"></div>
+                <div class="dna-band band-heavy" data-val="0"></div>
+                <div class="dna-band band-intermediate" data-val="50"></div>
+                <div class="dna-band band-light" data-val="50"></div>
+              </div>
+              <div class="tube-ratio">
+                <div class="ratio-item l-ratio">¹⁴N 가닥: 75%</div>
+                <div class="ratio-item m-ratio" style="display:none;">중간: 50%</div>
+                <div class="ratio-item h-ratio">¹⁵N 가닥: 25%</div>
+              </div>
+            </div>
+            
+            <!-- G3세대 튜브 -->
+            <div class="tube-wrapper" id="tube-G3">
+              <div class="tube-label">G₃ 세대</div>
+              <div class="test-tube">
+                <div class="tube-fluid"></div>
+                <div class="dna-band band-heavy" data-val="0"></div>
+                <div class="dna-band band-intermediate" data-val="25"></div>
+                <div class="dna-band band-light" data-val="75"></div>
+              </div>
+              <div class="tube-ratio">
+                <div class="ratio-item l-ratio">¹⁴N 가닥: 87.5%</div>
+                <div class="ratio-item m-ratio" style="display:none;">중간: 25%</div>
+                <div class="ratio-item h-ratio">¹⁵N 가닥: 12.5%</div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      
+    </main>
+    
+  </div>
+
+  <!-- Custom JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
